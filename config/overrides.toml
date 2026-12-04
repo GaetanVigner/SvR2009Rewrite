@@ -1,0 +1,8 @@
+# Manual analysis fixes for WWE SmackDown vs. Raw 2009 (default.xex).
+
+[functions]
+# Branch targets the analyzer does not reach.
+0x82792108 = {}
+0x82769E30 = {}
+0x827680A8 = {}
+0x8273D87C = {}
