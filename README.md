@@ -1,5 +1,11 @@
 # WWE SmackDown vs. Raw 2009 Rewrite
 
+<p align="center">
+<img src="docs/entrance-any360.jpg" width="32%" alt="An entrance on the stage, drawn by Any360's Vulkan renderer"/>
+<img src="docs/faceoff-any360.jpg" width="32%" alt="A match in the ring, drawn by Any360's Vulkan renderer"/>
+<img src="docs/ropes-any360.jpg" width="32%" alt="A hold against the ropes, drawn by Any360's Vulkan renderer"/>
+</p>
+
 **WWE SmackDown vs. Raw 2009 (Xbox 360, 2008), statically recompiled to native PC code and rewritten, step by step, onto [Any360](https://github.com/GaetanVigner/Any360).** It starts from a recompilation of the game's executable with ReXGlue v0.10.0, built directly on Any360 from its first day: the eighth title the toolkit runs, and the oldest XDK build among them (2.0.7645).
 
 **No game data and no game binaries are here.** You need your own copy of the game (the USA/Europe disc, title 54510826); the recompiled C++ is generated on your machine from your disc's `default.xex`.
