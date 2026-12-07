@@ -48,12 +48,12 @@
    "total": 30328,
    "native": 0,
    "verified": 0,
-   "library": 2686,
-   "middleware": 0,
-   "recompiled": 27642
+   "library": 2449,
+   "middleware": 3871,
+   "recompiled": 24008
   },
   "game_functions": {
-   "total": 27642,
+   "total": 24008,
    "native": 0,
    "verified": 0
   }

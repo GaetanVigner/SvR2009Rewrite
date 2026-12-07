@@ -11,9 +11,9 @@ Generated on 2026-12-07 by [Any360](https://github.com/GaetanVigner/Any360)'s `t
 | System calls on `any360::sys` | 266 | 267 | 100% | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel) |
 | Graphics on `any360::gfx` (GPU features Any360 handles) | 285 | 285 | 100% | by default (`--any360_gpu=false` for ReXGlue's GPU) |
 | Host (XEX loader, address space, threads, window, input, audio output) | 0 | 2 | 0% | ReXGlue's host runs the title; Any360 steps 13 and 14 |
-| Game functions rewritten in C++ | 0 | 27,642 | 0% | 0 more verified against the original in the sandbox |
-| Library functions (SDK, middleware) replaced | 0 | 2,686 | 0% | replaced as units, not decompiled |
-| Middleware functions (third-party physics, AI, scripting, video) | - | 0 | - | kept recompiled or relinked from the vendor's library, not rewritten |
+| Game functions rewritten in C++ | 0 | 24,008 | 0% | 0 more verified against the original in the sandbox |
+| Library functions (SDK, middleware) replaced | 0 | 2,449 | 0% | replaced as units, not decompiled |
+| Middleware functions (third-party physics, AI, scripting, video) | - | 3,871 | - | kept recompiled or relinked from the vendor's library, not rewritten |
 | Instructions of rewritten functions | 0 | 1,749,160 | 0% | PowerPC instructions of the original |
 
 ## System calls
@@ -330,19 +330,26 @@ Every function of the executable by module (named address ranges; the rest by 1 
 | Module | Kind | Functions | Instructions | Native | Verified | Still recompiled | Native share |
 |---|---|---|---|---|---|---|---|
 | code 821xxxxx | game | 3,793 | 255,387 | 0 | 0 | 3,793 | 0% |
-| code 826xxxxx | game | 4,774 | 254,722 | 0 | 0 | 4,774 | 0% |
 | code 823xxxxx | game | 4,737 | 254,618 | 0 | 0 | 4,737 | 0% |
-| code 824xxxxx | game | 5,098 | 252,490 | 0 | 0 | 5,098 | 0% |
+| code 824xxxxx | game | 4,654 | 228,298 | 0 | 0 | 4,654 | 0% |
 | code 822xxxxx | game | 4,301 | 219,997 | 0 | 0 | 4,301 | 0% |
-| code 825xxxxx | game | 3,138 | 154,545 | 0 | 0 | 3,138 | 0% |
-| code 827xxxxx | game | 1,328 | 108,738 | 0 | 0 | 1,328 | 0% |
-| XDK D3DX and XGraphics (shader compiler) | library | 641 | 75,967 | 0 | 0 | 641 | 0% |
+| FMOD Ex 4.12 (with Ogg Vorbis) | middleware | 1,867 | 170,876 | 0 | 0 | 1,867 | 0% |
+| code 825xxxxx | game | 3,139 | 154,555 | 0 | 0 | 3,139 | 0% |
+| code 826xxxxx | game | 2,423 | 92,554 | 0 | 0 | 2,423 | 0% |
+| GameSpy SDK (GP, Sake, competition, transport) | middleware | 1,214 | 64,800 | 0 | 0 | 1,214 | 0% |
+| XDK D3DX and XGraphics (shader compiler) | library | 404 | 54,178 | 0 | 0 | 404 | 0% |
 | code 820xxxxx | game | 473 | 48,354 | 0 | 0 | 473 | 0% |
 | XDK audio (XAudio, XMA) | library | 479 | 33,544 | 0 | 0 | 479 | 0% |
 | XDK D3D runtime | library | 558 | 30,435 | 0 | 0 | 558 | 0% |
 | XAPI (Win32 layer over the kernel and XAM) | library | 356 | 22,416 | 0 | 0 | 356 | 0% |
+| libpng 1.2 and zlib 1.2.3 | middleware | 236 | 21,779 | 0 | 0 | 236 | 0% |
+| code 827xxxxx | game | 488 | 20,847 | 0 | 0 | 488 | 0% |
 | C runtime (CRT) | library | 371 | 20,324 | 0 | 0 | 371 | 0% |
+| Lua 5.1 (VM, parser, standard libraries) | middleware | 344 | 19,635 | 0 | 0 | 344 | 0% |
 | XDK Xbox Live and voice (XOnline, XHV) | library | 281 | 17,623 | 0 | 0 | 281 | 0% |
+| Bink video | middleware | 110 | 14,383 | 0 | 0 | 110 | 0% |
+| Lua 5.1 (API, auxiliary library, base library) | middleware | 99 | 3,013 | 0 | 0 | 99 | 0% |
+| zlib 1.2.3 (inflate, for the title's file packs) | middleware | 1 | 1,544 | 0 | 0 | 1 | 0% |
 
 <details><summary>The 0 rewritten functions</summary>
 

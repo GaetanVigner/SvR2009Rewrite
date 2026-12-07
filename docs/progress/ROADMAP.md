@@ -44,26 +44,38 @@ SDK code linked into the executable is not decompiled: Any360 provides the same 
 
 | Library range | Functions | Instructions | Replaced | Verified in the sandbox | Left |
 |---|---|---|---|---|---|
-| XDK D3DX and XGraphics (shader compiler) | 641 | 75,967 | 0 | 0 | 641 |
+| XDK D3DX and XGraphics (shader compiler) | 404 | 54,178 | 0 | 0 | 404 |
 | XDK audio (XAudio, XMA) | 479 | 33,544 | 0 | 0 | 479 |
 | XDK D3D runtime | 558 | 30,435 | 0 | 0 | 558 |
 | XAPI (Win32 layer over the kernel and XAM) | 356 | 22,416 | 0 | 0 | 356 |
 | C runtime (CRT) | 371 | 20,324 | 0 | 0 | 371 |
 | XDK Xbox Live and voice (XOnline, XHV) | 281 | 17,623 | 0 | 0 | 281 |
 
+Third-party middleware the game links (physics, AI, scripting, video and the like) is neither the game's own code nor something Any360 provides. It is not rewritten function by function: it stays recompiled, or is replaced by the vendor's library for the target platform (or an open implementation) once the game's code around it is portable.
+
+| Middleware | Functions | Instructions |
+|---|---|---|
+| FMOD Ex 4.12 (with Ogg Vorbis) | 1,867 | 170,876 |
+| GameSpy SDK (GP, Sake, competition, transport) | 1,214 | 64,800 |
+| libpng 1.2 and zlib 1.2.3 | 236 | 21,779 |
+| Lua 5.1 (VM, parser, standard libraries) | 344 | 19,635 |
+| Bink video | 110 | 14,383 |
+| Lua 5.1 (API, auxiliary library, base library) | 99 | 3,013 |
+| zlib 1.2.3 (inflate, for the title's file packs) | 1 | 1,544 |
+
 ## 5. Game code as portable C++
 
-27,642 of 27,642 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
+24,008 of 24,008 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
 
 | Module | Functions left | Instructions left | Rewritten | Verified |
 |---|---|---|---|---|
-| code 824xxxxx | 5,098 | 252,490 | 0 | 0 |
-| code 826xxxxx | 4,774 | 254,722 | 0 | 0 |
 | code 823xxxxx | 4,737 | 254,618 | 0 | 0 |
+| code 824xxxxx | 4,654 | 228,298 | 0 | 0 |
 | code 822xxxxx | 4,301 | 219,997 | 0 | 0 |
 | code 821xxxxx | 3,793 | 255,387 | 0 | 0 |
-| code 825xxxxx | 3,138 | 154,545 | 0 | 0 |
-| code 827xxxxx | 1,328 | 108,738 | 0 | 0 |
+| code 825xxxxx | 3,139 | 154,555 | 0 | 0 |
+| code 826xxxxx | 2,423 | 92,554 | 0 | 0 |
+| code 827xxxxx | 488 | 20,847 | 0 | 0 |
 | code 820xxxxx | 473 | 48,354 | 0 | 0 |
 
 Order of work: symbol recovery and library recognition first (they shrink this list), then leaf functions (no calls: each is checked alone), then their callers, module by module; every rewrite is bound over the recompiled function and proven equal in the guest sandbox before it replaces it (Any360's `pipeline/any360.py <title> select | decompile | bind | verify`).
