@@ -1,20 +1,10 @@
 # WWE SmackDown vs. Raw 2009: roadmap
 
-Generated on 2026-12-07 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
+Generated on 2026-12-13 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
 
 ## 1. System calls on any360::sys
 
-266 of 267 imports run on `any360::sys`; 1 do not yet.
-
-| Group | Calls to switch | Of which Any360 already has | Missing in Any360 |
-|---|---|---|---|
-| xam | 1 | 0 | 1 |
-
-<details><summary>xam: 1 calls</summary>
-
-`CurlOpenTitleBackingFile` (stub)
-
-</details>
+All 267 imports run on `any360::sys` (all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel)).
 
 ## 2. Graphics on any360::gfx
 

@@ -1,13 +1,13 @@
 {
  "title": "WWE SmackDown vs. Raw 2009",
- "date": "2026-12-07",
- "any360": "0.1.576 (592aa81)",
+ "date": "2026-12-13",
+ "any360": "0.1.726 (5bddf466)",
  "system_calls": {
   "total": 267,
-  "any360": 266,
+  "any360": 267,
   "ready": 0,
   "runtime": 0,
-  "stub": 1,
+  "stub": 0,
   "missing": 0
  },
  "gpu_units": {

@@ -1,0 +1,10 @@
+﻿--any360_gpu=true --any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio --any360_gpu_vblank_hz=1000 --any360_gpu_scale=2: 6 launches
+  run1.log: dip 1% low 216 FPS, slowest 5.4 ms, 0 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 454-490
+  run2.log: dip 1% low 220 FPS, slowest 10.2 ms, 0 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 337-508
+  run3.log: dip 1% low 220 FPS, slowest 5.7 ms, 0 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 341-496
+  run4.log: no period in play
+  run5.log: dip 1% low 197 FPS, slowest 14.6 ms, 0 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 336-484
+  run6.log: dip 1% low 237 FPS, slowest 6.2 ms, 0 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 354-460
+  steady (17 periods): FPS mean 428.2 (median 456.9, min 336.2), 10% low mean 328.3 (median 329.1, min 266.6), 1% low mean 255.2 (median 250.3, min 220.3); process private memory mean 2648 MB, max 2721 MB
+  usage: CPU% of a core mean 257 (median 241) [8 processors allowed, mask 0xFF]; CPU% of the allowed mean 32 (median 30); GPU% mean 44 (median 35); FPS per CPU% mean 1.85 (median 1.91); FPS per GPU% mean 14.22 (median 13.51)
+  dips (5): 1% low mean 217.9, slowest frame mean 8.4 ms, over 16.7 ms mean 0.0, texture loading mean 0.00 ms a frame

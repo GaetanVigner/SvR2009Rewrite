@@ -1,31 +1,60 @@
-# WWE SmackDown vs. Raw 2009 Rewrite
+# WWE SmackDown vs. Raw 2009 (Xbox 360) — native PC recompilation (static recomp) on Any360
+
+**WWE SmackDown vs. Raw 2009 on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. Unlike an Xbox 360 decompilation, the original game code runs from the first day. It starts from a recompilation of the game's executable with ReXGlue v0.10.0, built directly on Any360 from its first day: the eighth title the toolkit runs, and the oldest XDK build among them (2.0.7645).
+
+[![Latest release](https://img.shields.io/github/v/release/GaetanVigner/SvR2009Rewrite?label=release)](https://github.com/GaetanVigner/SvR2009Rewrite/releases/latest) [![Any360](https://img.shields.io/badge/Any360-0.1.726-blue)](https://github.com/GaetanVigner/Any360) ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
+
+## Screenshots
 
 <p align="center">
-<img src="docs/entrance-any360.jpg" width="32%" alt="An entrance on the stage, drawn by Any360's Vulkan renderer"/>
-<img src="docs/faceoff-any360.jpg" width="32%" alt="A match in the ring, drawn by Any360's Vulkan renderer"/>
-<img src="docs/ropes-any360.jpg" width="32%" alt="A hold against the ropes, drawn by Any360's Vulkan renderer"/>
+<img src="docs/screenshots/entrance.jpg" width="32%" alt="WWE SmackDown vs. Raw 2009 Xbox 360 recompiled PC screenshot – a wrestler's entrance on the stage"/>
+<img src="docs/screenshots/faceoff.jpg" width="32%" alt="WWE SmackDown vs. Raw 2009 Xbox 360 recompiled PC screenshot – a match in the ring"/>
+<img src="docs/screenshots/ropes.jpg" width="32%" alt="WWE SmackDown vs. Raw 2009 Xbox 360 recompiled PC screenshot – a hold against the ropes"/>
 </p>
 
-**WWE SmackDown vs. Raw 2009 (Xbox 360, 2008), statically recompiled to native PC code and rewritten, step by step, onto [Any360](https://github.com/GaetanVigner/Any360).** It starts from a recompilation of the game's executable with ReXGlue v0.10.0, built directly on Any360 from its first day: the eighth title the toolkit runs, and the oldest XDK build among them (2.0.7645).
+Drawn by Any360's Vulkan renderer from our own runs of the recompiled game.
+
+## Play it
+
+1. Download the latest release: [https://github.com/GaetanVigner/SvR2009Rewrite/releases/latest](https://github.com/GaetanVigner/SvR2009Rewrite/releases/latest) (Windows x64; no game data in it).
+2. Dump your own copy of the game (see below) next to the executable, in `game\`.
+3. Launch it through [Any360Launcher](https://github.com/GaetanVigner/Any360Launcher), which finds your games, sets the options (resolution scale, frame rate, anti-aliasing, controls) and starts the port; or run the executable directly.
 
 **No game data and no game binaries are here.** You need your own copy of the game (the USA/Europe disc, title 54510826); the recompiled C++ is generated on your machine from your disc's `default.xex`.
 
-## Where the rewrite stands
+## Benchmark
+
+Frame rate uncapped, the same route every launch (boot, menus and a one-on-one match by input replay, 170 s a launch, match periods only); AMD Ryzen 7 7800X3D (game on 8 logical processors), NVIDIA GeForce RTX 5070 Ti, Windows 11. Each column is one Any360 version, newest on the right; older columns are kept as measured. The lows are the frame rates of the 90th and 99th percentile frame times: the stutter an average hides.
+
+| | Any360 0.1.726 (2026-12-13) |
+|---|---:|
+| Average FPS | **428.2** |
+| Median FPS | **456.9** |
+| 10% low FPS | **328.3** |
+| 1% low FPS | **255.2** |
+| CPU (% of one core) | **257%** |
+| GPU busy | **44%** |
+| Private memory | **2.6 GB** |
+| Render resolution | **2560x1440 (2x)** |
+| Launches | **6 (5 reached the match)** |
+| Raw runs | [logs](docs/perf/2026-12-13-any360-0.1.726/README.md) |
+
+- Any360 0.1.726: first measured column; every system call on any360::sys, the GPU on any360::gfx
+
+## Progress
 
 <!-- progress:begin -->
 [![WWE SmackDown vs. Raw 2009: rewrite progress](docs/progress/progress.svg)](docs/progress/PROGRESS.md)
 
 | | Where it stands |
 |---|---|
-| **System calls** | 266 of 267 on `any360::sys` |
+| **System calls** | 267 of 267 on `any360::sys` |
 | **Graphics** | `any360::gfx`, a Vulkan renderer handling 285 of 285 Xbox 360 GPU features |
 | **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
 | **Game code** | 0 of 24,008 functions rewritten in C++ (0%) |
 
-Updated 2026-12-07, built and tested with Any360 0.1.576 (592aa81). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
+Updated 2026-12-13, built and tested with Any360 0.1.726 (5bddf466). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
-
-## What this is
 
 The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](https://github.com/rexglue/rexglue-sdk)) and compiled for the PC, so the game's own code runs directly on the processor. Under it, something has to stand in for the console: its system calls, its GPU, the libraries the game was linked with. In a recompilation port that is an emulation layer. Here it is replaced piece by piece by native code, and the game's own functions are then rewritten in C++, each proven against the original, until the result is an ordinary portable program.
 
@@ -39,25 +68,27 @@ The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](ht
 
 Every system call, module and function, and what is missing in order: [docs/progress/PROGRESS.md](docs/progress/PROGRESS.md), [docs/progress/ROADMAP.md](docs/progress/ROADMAP.md).
 
-## Any360
+## Built on
 
-[Any360](https://github.com/GaetanVigner/Any360) is the toolkit this rewrite is built on: a system layer, a renderer and a library of native functions written once for every Xbox 360 game, with the tools that measure how much of a game runs on them. A game is a test bench for it, not its target: what one game needed is there for the next, and each piece is checked in the games before it is trusted.
+- **[Any360](https://github.com/GaetanVigner/Any360)**, the runtime: a system layer, a Vulkan renderer and a library of native functions written once for every Xbox 360 game, with the tools that measure how much of a game runs on them. A game is a test bench for it, not its target: what one game needed is there for the next.
+  - **`any360::sys`**: the console's system calls (files, threads, memory, profile and saves, audio with a native XMA decoder, input), each tested against the reference runtime.
+  - **`any360::gfx`**: the Xbox 360 GPU's command stream drawn by a Vulkan renderer (resolution scale, host anti-aliasing, frame rates above the console's).
+  - **`any360::xdk`**: the functions games link from the XDK, each with a reference model, unit tests and a benchmark, compared with the game's own code in game before it is bound.
+- **[Any360Launcher](https://github.com/GaetanVigner/Any360Launcher)**, the launcher: one place to find, configure and start every Any360 game.
 
-- **`any360::sys`**: the console's system calls (files, threads, memory, profile and saves, audio with a native XMA decoder, input), each tested against the reference runtime.
-- **`any360::gfx`**: the Xbox 360 GPU's command stream drawn by a Vulkan renderer (resolution scale, host anti-aliasing, frame rates above the console's).
-- **`any360::xdk`**: the functions games link from the XDK (the C runtime's `memcpy`, `memmove`, `memset`, the vector copy), each with a reference model, unit tests and a benchmark, and compared with the game's own code on every call in game before it is bound.
-
-The games rewritten on it, each with the same report of where it stands:
+The other Xbox 360 games recompiled on Any360, each with the same report:
 
 - [Crackdown](https://github.com/GaetanVigner/CrackdownRewrite)
 - [The Simpsons Game](https://github.com/GaetanVigner/TheSimpsonsGameRewrite)
 - [Test Drive Unlimited](https://github.com/GaetanVigner/TDURewrite)
 - [Call of Duty: Black Ops](https://github.com/GaetanVigner/CoDBoRewrite)
 - [Mirror's Edge](https://github.com/GaetanVigner/MirrorsEdgeRewrite)
+- [WWE SmackDown vs. Raw 2009](https://github.com/GaetanVigner/SvR2009Rewrite) (this repository)
+- [Split/Second](https://github.com/GaetanVigner/SplitSecondRewrite)
 
-How it is designed and how far it is: [the project page](https://github.com/GaetanVigner/Any360), [its progress](https://github.com/GaetanVigner/Any360/blob/main/docs/progress.svg), [the rule native functions follow](https://github.com/GaetanVigner/Any360/blob/main/docs/NATIVE_FUNCTIONS.md).
+How Any360 is designed and how far it is: [the project page](https://github.com/GaetanVigner/Any360), [its progress](https://github.com/GaetanVigner/Any360/blob/main/docs/progress.svg), [the rule native functions follow](https://github.com/GaetanVigner/Any360/blob/main/docs/NATIVE_FUNCTIONS.md).
 
-## Running it on Any360
+## Running it
 
 Both bindings are on by default:
 
@@ -69,7 +100,7 @@ svr2009.exe
 
 `--any360_fps_overlay=true` draws Any360's frame counter over the top-left corner of the picture (frames per second, frame time and the slowest of the last half second, median and 10% / 1% lows of the last 512 frames, GPU time a frame): the same for every game on `any360::gfx`, off by default and free when off. The Any360Launcher's Video options switch it on. In game, Any360's keys: F2 shows or hides it, F5 saves a screenshot, F6 profiles every thread, F8 records a GPU capture (docs/GFX.md in Any360).
 
-## Building
+## Building it yourself
 
 Windows, Visual Studio 2022 with the C++ and Clang tools, an install of the ReXGlue SDK v0.10.0 (`-Sdk`, the folder with `binexglue.exe`, `include\` and `lib\`), an [Any360](https://github.com/GaetanVigner/Any360) checkout (`-Any360`) and FFmpeg's headers for the XMA decoder (`-FFmpeg`).
 
@@ -87,5 +118,7 @@ Windows, Visual Studio 2022 with the C++ and Clang tools, an install of the ReXG
 ## Legal and licence
 
 An unofficial fan project, not affiliated with or endorsed by THQ, Yuke's or WWE. It is not a replacement for the game: you still need to own a copy, and nothing of the game is in this repository.
+
+No game data, no game binaries and no keys are in this repository or its releases: you need your own copy of the game.
 
 AI tools (Claude Code) are used for code analysis, development, testing and documentation of this rewrite; changes are directed and tested by the maintainer.

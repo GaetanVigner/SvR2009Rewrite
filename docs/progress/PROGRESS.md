@@ -1,6 +1,6 @@
 # WWE SmackDown vs. Raw 2009: rewrite progress
 
-Generated on 2026-12-07 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. Built and tested with Any360 0.1.576 (592aa81). What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
+Generated on 2026-12-13 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. Built and tested with Any360 0.1.726 (5bddf466). What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
 
 ![Progress](progress.svg)
 
@@ -8,7 +8,7 @@ Generated on 2026-12-07 by [Any360](https://github.com/GaetanVigner/Any360)'s `t
 
 | Axis | Done | Of | Share | Notes |
 |---|---|---|---|---|
-| System calls on `any360::sys` | 266 | 267 | 100% | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel) |
+| System calls on `any360::sys` | 267 | 267 | 100% | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel) |
 | Graphics on `any360::gfx` (GPU features Any360 handles) | 285 | 285 | 100% | by default (`--any360_gpu=false` for ReXGlue's GPU) |
 | Host (XEX loader, address space, threads, window, input, audio output) | 0 | 2 | 0% | ReXGlue's host runs the title; Any360 steps 13 and 14 |
 | Game functions rewritten in C++ | 0 | 24,008 | 0% | 0 more verified against the original in the sandbox |
@@ -27,7 +27,7 @@ The 267 kernel and XAM functions the title imports, by the group a title switche
 | objects | 24 | 0 | 0 | 0 | 0 | 24 |
 | threads | 29 | 0 | 0 | 0 | 0 | 29 |
 | memory | 14 | 0 | 0 | 0 | 0 | 14 |
-| xam | 86 | 0 | 0 | 1 | 0 | 87 |
+| xam | 87 | 0 | 0 | 0 | 0 | 87 |
 | input | 4 | 0 | 0 | 0 | 0 | 4 |
 | audio | 21 | 0 | 0 | 0 | 0 | 21 |
 | video | 21 | 0 | 0 | 0 | 0 | 21 |
@@ -170,7 +170,7 @@ The 267 kernel and XAM functions the title imports, by the group a title switche
 | memory | xboxkrnl | `NtQueryVirtualMemory` | any360 |
 | memory | xam | `XamAlloc` | any360 |
 | memory | xam | `XamFree` | any360 |
-| xam | xam | `CurlOpenTitleBackingFile` | stub |
+| xam | xam | `CurlOpenTitleBackingFile` | any360 |
 | xam | xboxkrnl | `ExRegisterTitleTerminateNotification` | any360 |
 | xam | xam | `NetDll_WSACleanup` | any360 |
 | xam | xam | `NetDll_WSAGetLastError` | any360 |

@@ -1,0 +1,6 @@
+﻿=== --any360_gpu=true --any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio --any360_gpu_vblank_hz=1000 --any360_gpu_scale=2 (run1.log)
+=== --any360_gpu=true --any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio --any360_gpu_vblank_hz=1000 --any360_gpu_scale=2 (run2.log)
+=== --any360_gpu=true --any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio --any360_gpu_vblank_hz=1000 --any360_gpu_scale=2 (run3.log)
+=== --any360_gpu=true --any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio --any360_gpu_vblank_hz=1000 --any360_gpu_scale=2 (run4.log)
+=== --any360_gpu=true --any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio --any360_gpu_vblank_hz=1000 --any360_gpu_scale=2 (run5.log)
+=== --any360_gpu=true --any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio --any360_gpu_vblank_hz=1000 --any360_gpu_scale=2 (run6.log)
