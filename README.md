@@ -2,7 +2,7 @@
 
 **WWE SmackDown vs. Raw 2009 on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. Unlike an Xbox 360 decompilation, the original game code runs from the first day. It starts from a recompilation of the game's executable with ReXGlue v0.10.0, built directly on Any360 from its first day: the eighth title the toolkit runs, and the oldest XDK build among them (2.0.7645).
 
-[![Latest release](https://img.shields.io/github/v/release/GaetanVigner/SvR2009Rewrite?label=release)](https://github.com/GaetanVigner/SvR2009Rewrite/releases/latest) [![Any360](https://img.shields.io/badge/Any360-0.1.726-blue)](https://github.com/GaetanVigner/Any360) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey) [![Listed on PlayPorted](https://playported.com/badge.svg)](https://playported.com/ports/3765-wwe-smackdown-vs-raw-2009/)
+[![Latest release](https://img.shields.io/github/v/release/GaetanVigner/SvR2009Rewrite?label=release)](https://github.com/GaetanVigner/SvR2009Rewrite/releases/latest) [![Any360](https://img.shields.io/badge/Any360-0.1.810-blue)](https://github.com/GaetanVigner/Any360) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey) [![Listed on PlayPorted](https://playported.com/badge.svg)](https://playported.com/ports/3765-wwe-smackdown-vs-raw-2009/)
 
 ## Screenshots
 
@@ -102,8 +102,7 @@ svr2009.exe
 
 ## Building it yourself
 
-Windows, Visual Studio 2022 with the C++ and Clang tools, an install of the ReXGlue SDK v0.10.0 (`-Sdk`, the folder with `bin
-exglue.exe`, `include\` and `lib\`), an [Any360](https://github.com/GaetanVigner/Any360) checkout (`-Any360`) and FFmpeg's headers for the XMA decoder (`-FFmpeg`).
+Windows, Visual Studio 2022 with the C++ and Clang tools, an install of the ReXGlue SDK v0.10.0 (`-Sdk`, the folder with `bin\rexglue.exe`, `include\` and `lib\`), an [Any360](https://github.com/GaetanVigner/Any360) checkout (`-Any360`) and FFmpeg's headers for the XMA decoder (`-FFmpeg`).
 
 1. Extract your disc into `game\` (for example with [extract-xiso](https://github.com/XboxDev/extract-xiso)), or make `game\` a junction to it, so that `game\default.xex` exists.
 2. `powershell -File codegen.ps1 -Sdk <sdk>` generates the C++ into `generated\default\`.
