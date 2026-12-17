@@ -1,3 +1,7 @@
+<!-- title_readme:icon begin 951c402d -->
+<img src="docs/icon.png" alt="WWE SmackDown vs. Raw 2009 icon" width="128" height="128" align="right"/>
+
+<!-- title_readme:icon end -->
 <!-- title_readme:header begin 8055609c -->
 # WWE SmackDown vs. Raw 2009 (Xbox 360) — native PC recompilation (static recomp) on Any360
 
