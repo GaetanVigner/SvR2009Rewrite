@@ -57,10 +57,6 @@ ANY360_XDK_BIND(8224CFD8, XapiSetLastError)
 ANY360_XDK_BIND_XAUDIO_MIX(82760980, 0x82CDB0D0, 0x827BA9A4, kSplit)
 ANY360_XDK_BIND_XAUDIO_MIX_RAMP(82760860, kB, kSplit)
 ANY360_XDK_BIND_XAUDIO_I3DL2(8275DD78, kA, kSplit)
-// XAudio's process of an I3DL2 effect (xdk::XAudioI3dl2Process): the mix's lock, then the reverb bound above; its
-// submit of the XMA contexts (xdk::XAudioXmaSubmit), no stack slots.
-ANY360_XDK_BIND_XAUDIO_I3DL2_PROCESS(8275F548, 0x82CDB0D0, 8275DD78)
-ANY360_XDK_BIND_XAUDIO_XMA_SUBMIT(8275A458, kNone)
 
 // The D3D runtime's render state setters, through the device fields of this title's layout (state_dirty,
 // vte_control, clip_control, mode_control, color_control, depth_control, depth_word, wrapping, the stencil
