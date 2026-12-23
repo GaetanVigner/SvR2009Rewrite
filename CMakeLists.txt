@@ -16,6 +16,7 @@ set(SVR2009_SOURCES
     src/any360_graphics.cpp
     src/any360_system.cpp
     src/input_lock.cpp
+    src/xdk_natives.cpp
 )
 
 if(WIN32)
@@ -32,6 +33,11 @@ rexglue_setup_target(svr2009)
 set(SVR2009_ANY360_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../Any360" CACHE PATH "Any360 checkout")
 add_subdirectory("${SVR2009_ANY360_DIR}/layer/sys" any360 EXCLUDE_FROM_ALL)
 target_link_libraries(svr2009 PRIVATE any360_host_rexglue)
+# The C runtime functions Any360 has natives for, found in the generated code by their instructions (Any360's
+# tools/xdk_crt.py) and bound at build time; the other XDK library functions and the D3D device layout:
+# src/xdk_natives.cpp, src/d3d_layout.h (Any360's tools/d3d_layout_header.py). The D3D GPU wait step (0x82257958) is
+# left on the title's code.
+any360_bind_xdk_crt(svr2009 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default" 82257958)
 
 # -DSVR2009_ASAN=ON: AddressSanitizer over Any360's layers and this glue (not the recompiled title), to catch heap
 # corruption where it happens.
