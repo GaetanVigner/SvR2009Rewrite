@@ -57,10 +57,15 @@ ANY360_XDK_BIND(8224CFD8, XapiSetLastError)
 ANY360_XDK_BIND_XAUDIO_MIX(82760980, 0x82CDB0D0, 0x827BA9A4, kSplit)
 ANY360_XDK_BIND_XAUDIO_MIX_RAMP(82760860, kB, kSplit)
 ANY360_XDK_BIND_XAUDIO_I3DL2(8275DD78, kA, kSplit)
+// XAudio's process of an I3DL2 effect (xdk::XAudioI3dl2Process): the mix's lock, then the reverb bound above; its
+// submit of the XMA contexts (xdk::XAudioXmaSubmit), no stack slots.
+ANY360_XDK_BIND_XAUDIO_I3DL2_PROCESS(8275F548, 0x82CDB0D0, 8275DD78)
+ANY360_XDK_BIND_XAUDIO_XMA_SUBMIT(8275A458, kNone)
 
 // The D3D runtime's render state setters, through the device fields of this title's layout (state_dirty,
-// vte_control, clip_control, the blend words, reset_index, depth_word, index_buffer); resources' type, reference
-// counts and unlock, the format block table, texture dimensions.
+// vte_control, clip_control, mode_control, color_control, depth_control, depth_word, wrapping, the stencil
+// words, the blend words, reset_index, index_buffer), the dirty words' upload at command_cursor; resources' type,
+// reference counts and unlock, the format block table, texture dimensions.
 namespace {
 namespace xs = ::any360::host::rexglue::xdk::d3d_state;
 namespace xf = ::any360::xdk::d3d_fields;
@@ -71,6 +76,31 @@ ANY360_XDK_BIND(82259458, D3dState<xs::ViewportEnable>)
 ANY360_XDK_BIND(82259818, D3dState<xs::Field<xf::kPrimitiveResetIndex>>)
 ANY360_XDK_BIND(82259A88, D3dState<xs::Field<xf::kHiZControlByte1>>)
 ANY360_XDK_BIND(82260DA0, D3dState<xs::SetIndices>)
+ANY360_XDK_BIND(82258230, D3dState<xs::CullMode>)
+ANY360_XDK_BIND(82258290, D3dState<xs::AlphaTestEnable>)
+ANY360_XDK_BIND(82258750, D3dState<xs::AlphaFunc>)
+ANY360_XDK_BIND(82258998, D3dState<xs::ZWriteEnable>)
+ANY360_XDK_BIND(82258260, D3dState<xs::Field<xf::kFillMode>>)
+ANY360_XDK_BIND(82258EA0, D3dState<xs::Field<xf::kMultiSampleAntiAlias>>)
+ANY360_XDK_BIND(822597E8, D3dState<xs::Field<xf::kPrimitiveResetEnable>>)
+ANY360_XDK_BIND(822589C8, D3dState<xs::Field<xf::kZFunc>>)
+ANY360_XDK_BIND(82258A40, D3dState<xs::Field<xf::kTwoSidedStencilMode>>)
+ANY360_XDK_BIND(82258A78, D3dState<xs::Field<xf::kStencilFunc>>)
+ANY360_XDK_BIND(82258AA8, D3dState<xs::Field<xf::kStencilFail>>)
+ANY360_XDK_BIND(82258B18, D3dState<xs::Field<xf::kStencilPass>>)
+ANY360_XDK_BIND(82258AE0, D3dState<xs::Field<xf::kStencilZFail>>)
+ANY360_XDK_BIND(82258B48, D3dState<xs::Field<xf::kCcwStencilFunc>>)
+ANY360_XDK_BIND(82258B78, D3dState<xs::Field<xf::kCcwStencilFail>>)
+ANY360_XDK_BIND(82258BE8, D3dState<xs::Field<xf::kCcwStencilPass>>)
+ANY360_XDK_BIND(82258BB0, D3dState<xs::Field<xf::kCcwStencilZFail>>)
+ANY360_XDK_BIND(82259840, D3dState<xs::Field<xf::kAlphaToMaskEnable>>)
+ANY360_XDK_BIND(82259870, D3dState<xs::Field<xf::kAlphaToMaskOffsets>>)
+ANY360_XDK_BIND(822590F8, D3dState<xs::Field<xf::kWrap0>>)
+ANY360_XDK_BIND(82259208, D3dState<xs::Field<xf::kWrap7>>)
+ANY360_XDK_BIND(822599F8, D3dState<xs::Field<xf::kHiZControlBit3>>)
+ANY360_XDK_BIND(82259A28, D3dState<xs::Field<xf::kHiZControlBit2>>)
+ANY360_XDK_BIND(82259A58, D3dState<xs::Field<xf::kHiZControlBit5>>)
+ANY360_XDK_BIND_WITH(8225CAC8, D3dDirtyWords, svr2009_d3d::kLayout.command_cursor)
 ANY360_XDK_BIND(82251DD0, D3dState<xs::ResourceType>)
 ANY360_XDK_BIND(82252818, D3dState<xs::VertexBufferUnlock>)
 ANY360_XDK_BIND(82253350, D3dState<xs::FormatBlock>)
@@ -90,6 +120,7 @@ extern "C" void __imp__sub_82253350(PPCContext& __restrict ctx, uint8_t* base);
 extern "C" void __imp__sub_822525A0(PPCContext& __restrict ctx, uint8_t* base);
 extern "C" void __imp__sub_82252618(PPCContext& __restrict ctx, uint8_t* base);
 extern "C" void __imp__sub_82259458(PPCContext& __restrict ctx, uint8_t* base);
+extern "C" void __imp__sub_8225CAC8(PPCContext& __restrict ctx, uint8_t* base);
 namespace {
 namespace cs = any360::host::rexglue::d3d::state;
 }  // namespace
@@ -98,3 +129,4 @@ ANY360_D3D_CASE(format_block, "Format block", __imp__sub_82253350, State<xs::For
 ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_822525A0, state::ResourceRefCountCase<false>);
 ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_82252618, state::ResourceRefCountCase<true>);
 ANY360_D3D_CASE(viewport_enable, "ViewportEnable", __imp__sub_82259458, State<xs::ViewportEnable, cs::ViewportEnable>);
+ANY360_D3D_CASE(dirty_words, "dirty words", __imp__sub_8225CAC8, DirtyUpload<48, true>);
