@@ -50,6 +50,9 @@ ANY360_XDK_BIND(8257E628, CrtWcslen)
 ANY360_XDK_BIND(8257E6B0, CrtWcsncpy)
 ANY360_XDK_BIND(8224D028, XapiGetLastError)
 ANY360_XDK_BIND(8224CFD8, XapiSetLastError)
+ANY360_XDK_BIND(8257BDA0, CrtMemset)
+static constexpr ::any360::xdk::CrtAtan2Build kAtan2{0x827CDB80};
+ANY360_XDK_BIND_WITH(8257C6A8, CrtAtan2, kAtan2)
 
 // XAudio's mix (xdk::XAudioMix): lock 0x82CDB0D0, XMemSet sub_8224C590 steps by the global 0x827BA9A4; its ramp
 // sub_82760860 (form B); the I3DL2 reverb (xdk::XAudioI3dl2Reverb), build A; vmaddfp split (Any360's
