@@ -55,11 +55,11 @@ static constexpr ::any360::xdk::CrtAtan2Build kAtan2{0x827CDB80};
 ANY360_XDK_BIND_WITH(8257C6A8, CrtAtan2, kAtan2)
 
 // XAudio's mix (xdk::XAudioMix): lock 0x82CDB0D0, XMemSet sub_8224C590 steps by the global 0x827BA9A4; its ramp
-// sub_82760860 (form B); the I3DL2 reverb (xdk::XAudioI3dl2Reverb), build A; vmaddfp split (Any360's
+// sub_82760860 (form B); the I3DL2 reverb (xdk::XAudioI3dl2Reverb), build A; vmaddfp fused (Any360's
 // tools/xaudio_bindings.py svr2009).
-ANY360_XDK_BIND_XAUDIO_MIX(82760980, 0x82CDB0D0, 0x827BA9A4, kSplit)
-ANY360_XDK_BIND_XAUDIO_MIX_RAMP(82760860, kB, kSplit)
-ANY360_XDK_BIND_XAUDIO_I3DL2(8275DD78, kA, kSplit)
+ANY360_XDK_BIND_XAUDIO_MIX(82760980, 0x82CDB0D0, 0x827BA9A4, kFused)
+ANY360_XDK_BIND_XAUDIO_MIX_RAMP(82760860, kB, kFused)
+ANY360_XDK_BIND_XAUDIO_I3DL2(8275DD78, kA, kFused)
 
 // The D3D runtime's render state setters, through the device fields of this title's layout (state_dirty,
 // vte_control, clip_control, mode_control, color_control, depth_control, depth_word, wrapping, the stencil
