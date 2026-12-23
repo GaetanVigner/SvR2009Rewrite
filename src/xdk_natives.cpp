@@ -3,6 +3,9 @@
 // Each binding keeps the function's own code as its fallback; --any360_xdk_natives=false runs the functions' own code
 // alone. The addresses are this title's builds of the functions (Any360's db/xdk.json; titles/svr2009/d3d_names.json
 // for the D3D runtime, each in a library range of titles/svr2009/modules.json).
+#include <bit>
+#include <cstring>
+
 #include "any360/host/d3d_cases.h"
 #include "any360/host/d3d_draw.h"
 #include "any360/host/d3d_selftest.h"
@@ -21,6 +24,19 @@
   extern "C" void sub_##address(PPCContext& __restrict ctx, uint8_t* base) {                               \
     ::any360::host::rexglue::d3d_draw::handler(ctx, base, &__imp__sub_##address);                          \
   }
+
+// The D3D runtime's GPU wait step: its callers in the runtime (the ring-space wait D3D_RingMakeSpace sub_82256938
+// among them) loop on it while the GPU has not passed a ring position or written a fence. Recompiled, its pauses are
+// nothing and the loop spins a processor; with the graphics on Any360 it sleeps until the GPU moves on instead
+// (any360_d3d_wait_sleep). r3: a structure whose first word is the device. The D3D self-test (any360_d3d_selftest)
+// starts from here.
+extern "C" void __imp__sub_82257958(PPCContext& __restrict ctx, uint8_t* base);
+extern "C" void sub_82257958(PPCContext& __restrict ctx, uint8_t* base) {
+  uint32_t device;
+  std::memcpy(&device, base + ctx.r3.u32, 4);
+  ::any360::host::rexglue::d3d::SawDevice(ctx, base, std::byteswap(device));
+  ::any360::host::rexglue::xdk::D3dGpuWaitStep(ctx, base, &__imp__sub_82257958);
+}
 
 // The C runtime and XAPI.
 ANY360_XDK_BIND(82586940, CrtGetExp)
