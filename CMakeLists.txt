@@ -15,7 +15,6 @@ set(SVR2009_SOURCES
     src/main.cpp
     src/any360_graphics.cpp
     src/any360_system.cpp
-    src/input_lock.cpp
     src/xdk_natives.cpp
 )
 
