@@ -12,7 +12,7 @@
 #include "any360/host/xdk_natives.h"
 #include "d3d_layout.h"
 
-// The D3D device layout of this title's runtime (src/d3d_layout.h, generated from Any360's
+// The D3D device layout of this title's runtime (d3d_layout.h, written at build time from Any360's
 // titles/svr2009/d3d_layout.json), set before the title's first D3D call.
 [[maybe_unused]] static const bool kD3dLayoutSet =
     (::any360::host::rexglue::xdk::SetD3dLayout(svr2009_d3d::kLayout), true);
