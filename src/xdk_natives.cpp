@@ -38,11 +38,17 @@ extern "C" void sub_82257958(PPCContext& __restrict ctx, uint8_t* base) {
   ::any360::host::rexglue::xdk::D3dGpuWaitStep(ctx, base, &__imp__sub_82257958);
 }
 
-// The C runtime and XAPI. mbtowc, strrchr, strncat, wcscmp, wcslen and wcsncpy are left unbound: no run reaches
-// them (0.1.1204 match verify).
+// The C runtime and XAPI. Unverified (docs/NATIVES_TRACKING.md in Any360): mbtowc, strrchr, strncat, wcscmp, wcslen,
+// wcsncpy.
 ANY360_XDK_BIND(82586940, CrtGetExp)
+ANY360_XDK_BIND(8258F980, CrtMbtowc)
 ANY360_XDK_BIND(8257EC00, CrtStrchr)
+ANY360_XDK_BIND(8257E4B0, CrtStrrchr)
+ANY360_XDK_BIND(82580678, CrtStrncat)
 ANY360_XDK_BIND(8257C560, CrtStrncpy)
+ANY360_XDK_BIND(8257E8F8, CrtWcscmp)
+ANY360_XDK_BIND(8257E628, CrtWcslen)
+ANY360_XDK_BIND(8257E6B0, CrtWcsncpy)
 ANY360_XDK_BIND(8224D028, XapiGetLastError)
 ANY360_XDK_BIND(8224CFD8, XapiSetLastError)
 ANY360_XDK_BIND(8257BDA0, CrtMemset)
