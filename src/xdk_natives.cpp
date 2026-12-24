@@ -38,16 +38,11 @@ extern "C" void sub_82257958(PPCContext& __restrict ctx, uint8_t* base) {
   ::any360::host::rexglue::xdk::D3dGpuWaitStep(ctx, base, &__imp__sub_82257958);
 }
 
-// The C runtime and XAPI.
+// The C runtime and XAPI. mbtowc, strrchr, strncat, wcscmp, wcslen and wcsncpy are left unbound: no run reaches
+// them (0.1.1204 match verify).
 ANY360_XDK_BIND(82586940, CrtGetExp)
-ANY360_XDK_BIND(8258F980, CrtMbtowc)
 ANY360_XDK_BIND(8257EC00, CrtStrchr)
-ANY360_XDK_BIND(8257E4B0, CrtStrrchr)
-ANY360_XDK_BIND(82580678, CrtStrncat)
 ANY360_XDK_BIND(8257C560, CrtStrncpy)
-ANY360_XDK_BIND(8257E8F8, CrtWcscmp)
-ANY360_XDK_BIND(8257E628, CrtWcslen)
-ANY360_XDK_BIND(8257E6B0, CrtWcsncpy)
 ANY360_XDK_BIND(8224D028, XapiGetLastError)
 ANY360_XDK_BIND(8224CFD8, XapiSetLastError)
 ANY360_XDK_BIND(8257BDA0, CrtMemset)
@@ -55,11 +50,10 @@ static constexpr ::any360::xdk::CrtAtan2Build kAtan2{0x827CDB80};
 ANY360_XDK_BIND_WITH(8257C6A8, CrtAtan2, kAtan2)
 
 // XAudio's mix (xdk::XAudioMix): lock 0x82CDB0D0, XMemSet sub_8224C590 steps by the global 0x827BA9A4; its ramp
-// sub_82760860 (form B); the I3DL2 reverb (xdk::XAudioI3dl2Reverb), build A; vmaddfp fused (Any360's
-// tools/xaudio_bindings.py svr2009).
+// sub_82760860 (form B); vmaddfp fused (Any360's tools/xaudio_bindings.py svr2009). The I3DL2 reverb is left
+// unbound: no run reaches it (0.1.1204 match verify), and only proven natives stay bound.
 ANY360_XDK_BIND_XAUDIO_MIX(82760980, 0x82CDB0D0, 0x827BA9A4, kFused)
 ANY360_XDK_BIND_XAUDIO_MIX_RAMP(82760860, kB, kFused)
-ANY360_XDK_BIND_XAUDIO_I3DL2(8275DD78, kA, kFused)
 
 // The D3D runtime's render state setters, through the device fields of this title's layout (state_dirty,
 // vte_control, clip_control, mode_control, color_control, depth_control, depth_word, wrapping, the stencil
