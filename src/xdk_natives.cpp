@@ -27,15 +27,14 @@
 
 // The D3D runtime's GPU wait step: its callers in the runtime (the ring-space wait D3D_RingMakeSpace sub_82256938
 // among them) loop on it while the GPU has not passed a ring position or written a fence. Recompiled, its pauses are
-// nothing and the loop spins a processor; with the graphics on Any360 it sleeps until the GPU moves on instead
-// (any360_d3d_wait_sleep). r3: a structure whose first word is the device. The D3D self-test (any360_d3d_selftest)
-// starts from here.
+// nothing and the loop spins a processor; this wrapper notes the device and runs the title's own code. r3: a
+// structure whose first word is the device. The D3D self-test (any360_d3d_selftest) starts from here.
 extern "C" void __imp__sub_82257958(PPCContext& __restrict ctx, uint8_t* base);
 extern "C" void sub_82257958(PPCContext& __restrict ctx, uint8_t* base) {
   uint32_t device;
   std::memcpy(&device, base + ctx.r3.u32, 4);
   ::any360::host::rexglue::d3d::SawDevice(ctx, base, std::byteswap(device));
-  ::any360::host::rexglue::xdk::D3dGpuWaitStep(ctx, base, &__imp__sub_82257958);
+  __imp__sub_82257958(ctx, base);
 }
 
 // The C runtime and XAPI. mbtowc, strrchr, strncat, wcscmp, wcslen and wcsncpy are left unbound: no run reaches
@@ -51,13 +50,10 @@ ANY360_XDK_BIND_WITH(8257C6A8, CrtAtan2, kAtan2)
 
 // XAudio's mix (xdk::XAudioMix): lock 0x82CDB0D0, XMemSet sub_8224C590 steps by the global 0x827BA9A4; its ramp
 // sub_82760860 (form B); the I3DL2 reverb (xdk::XAudioI3dl2Reverb), build A; vmaddfp fused (Any360's
-// tools/xaudio_bindings.py svr2009). The I3DL2 process under the same lock over that reverb; the XMA submit, no
-// stack form.
+// tools/xaudio_bindings.py svr2009).
 ANY360_XDK_BIND_XAUDIO_MIX(82760980, 0x82CDB0D0, 0x827BA9A4, kFused)
 ANY360_XDK_BIND_XAUDIO_MIX_RAMP(82760860, kB, kFused)
 ANY360_XDK_BIND_XAUDIO_I3DL2(8275DD78, kA, kFused)
-ANY360_XDK_BIND_XAUDIO_I3DL2_PROCESS(8275F548, 0x82CDB0D0, 8275DD78)
-ANY360_XDK_BIND_XAUDIO_XMA_SUBMIT(8275A458, kNone)
 
 // The D3D runtime's render state setters, through the device fields of this title's layout (state_dirty,
 // vte_control, clip_control, mode_control, color_control, depth_control, depth_word, wrapping, the stencil
