@@ -36,8 +36,9 @@ target_link_libraries(svr2009 PRIVATE any360_host_rexglue)
 # tools/xdk_crt.py) and bound at build time; the other XDK library functions and the D3D device layout:
 # src/xdk_natives.cpp (with the D3D GPU wait step), d3d_layout.h written at build time from Any360's
 # titles/svr2009/d3d_layout.json (any360_d3d_layout).
-# ceil 8257E258 and floor 8257E470 are left unbound: no run reaches them (0.1.1204 match verify).
-any360_bind_xdk_crt(svr2009 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default" 8257E258 8257E470)
+# ceil 8257E258 and floor 8257E470 too: no run reaches them (0.1.1204 match verify), proven on the title's own code
+# (Any360 0.1.1439).
+any360_bind_xdk_crt(svr2009 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
 any360_d3d_layout(svr2009 svr2009 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
 
 # -DSVR2009_ASAN=ON: AddressSanitizer over Any360's layers and this glue (not the recompiled title), to catch heap
