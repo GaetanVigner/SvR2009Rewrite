@@ -27,18 +27,20 @@
 
 // The D3D runtime's GPU wait step: its callers in the runtime (the ring-space wait D3D_RingMakeSpace sub_82256938
 // among them) loop on it while the GPU has not passed a ring position or written a fence. Recompiled, its pauses are
-// nothing and the loop spins a processor; this wrapper notes the device and runs the title's own code. r3: a
-// structure whose first word is the device. The D3D self-test (any360_d3d_selftest) starts from here.
+// nothing and the loop spins a processor; with the graphics on Any360 it sleeps until the GPU moves on instead
+// (any360_d3d_wait_sleep; proven on the title's own code, Any360 0.1.1439). r3: a structure whose first word is the
+// device. The D3D self-test (any360_d3d_selftest) starts from here.
 extern "C" void __imp__sub_82257958(PPCContext& __restrict ctx, uint8_t* base);
 extern "C" void sub_82257958(PPCContext& __restrict ctx, uint8_t* base) {
   uint32_t device;
   std::memcpy(&device, base + ctx.r3.u32, 4);
   ::any360::host::rexglue::d3d::SawDevice(ctx, base, std::byteswap(device));
-  __imp__sub_82257958(ctx, base);
+  ::any360::host::rexglue::xdk::D3dGpuWaitStep(ctx, base, &__imp__sub_82257958);
 }
 
-// The C runtime and XAPI. mbtowc, strrchr, strncat, wcscmp, wcslen and wcsncpy are left unbound: no run reaches
-// them (0.1.1204 match verify).
+// The C runtime and XAPI. mbtowc, strrchr, strncat, wcscmp, wcslen, wcsncpy, tolower, sin, cos, XMemCpy and XMemSet
+// are proven on the title's own code (Any360 0.1.1439, tools/own_code_checks.py svr2009); no run reaches the first
+// six (0.1.1204 match verify). mbtowc runs only with --any360_xdk_unchecked.
 ANY360_XDK_BIND(82586940, CrtGetExp)
 ANY360_XDK_BIND(8257EC00, CrtStrchr)
 ANY360_XDK_BIND(8257C560, CrtStrncpy)
@@ -47,6 +49,21 @@ ANY360_XDK_BIND(8224CFD8, XapiSetLastError)
 ANY360_XDK_BIND(8257BDA0, CrtMemset)
 static constexpr ::any360::xdk::CrtAtan2Build kAtan2{0x827CDB80};
 ANY360_XDK_BIND_WITH(8257C6A8, CrtAtan2, kAtan2)
+ANY360_XDK_BIND(8258F980, CrtMbtowc)
+ANY360_XDK_BIND(8257E4B0, CrtStrrchr)
+ANY360_XDK_BIND(82580678, CrtStrncat)
+ANY360_XDK_BIND(8257E8F8, CrtWcscmp)
+ANY360_XDK_BIND(8257E628, CrtWcslen)
+ANY360_XDK_BIND(8257E6B0, CrtWcsncpy)
+ANY360_XDK_BIND(8257E9C0, CrtTolower)
+// sin and cos with this build's tables (CrtTrigBuild: table, one, big, sin's value and quadrant offsets, f30/f31
+// saved).
+static constexpr ::any360::xdk::CrtTrigBuild kTrig{0x827CDC38u, 0x8204F8F8u, 0x827CE3B8u, 24u, 32u, true};
+ANY360_XDK_BIND_WITH(8257C7D8, CrtSin, kTrig)
+ANY360_XDK_BIND_WITH(8257C8B8, CrtCos, kTrig)
+// XMemCpy and XMemSet step by the globals 0x827BA990 and 0x827BA9A4.
+ANY360_XDK_BIND_WITH(8224BE28, XMemCpy, 0x827BA990u)
+ANY360_XDK_BIND_WITH(8224C590, XMemSet, 0x827BA9A4u)
 
 // XAudio's mix (xdk::XAudioMix): lock 0x82CDB0D0, XMemSet sub_8224C590 steps by the global 0x827BA9A4; its ramp
 // sub_82760860 (form B); the I3DL2 reverb (xdk::XAudioI3dl2Reverb), build A; vmaddfp fused (Any360's
