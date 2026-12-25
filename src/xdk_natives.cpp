@@ -117,6 +117,9 @@ ANY360_XDK_BIND(82253350, D3dState<xs::FormatBlock>)
 ANY360_XDK_BIND(82253178, D3dState<xs::TextureDimensions>)
 SVR2009_BIND_D3D(822525A0, ResourceAddRefOrOriginal)
 SVR2009_BIND_D3D(82252618, ResourceReleaseOrOriginal)
+// D3D_LinkShaders: this runtime passes its arguments from r4 and lays its shader parts out as <8, 20, 9> (Any360's
+// tools/d3d_link_shaders.py; proven on the title's own code, Any360 0.1.1476).
+ANY360_D3D_BIND(8225D750, LinkShadersWith<4, 8, 20, 9>)
 
 // The function D3DResource_Release calls on a resource whose count reached 0.
 extern "C" void sub_82251E60(PPCContext& __restrict ctx, uint8_t* base);
@@ -198,3 +201,4 @@ ANY360_D3D_CASE(state_82259208, "Field Wrap7", __imp__sub_82259208, State<xs::Fi
 ANY360_D3D_CASE(state_822599F8, "Field HiZControlBit3", __imp__sub_822599F8, State<xs::Field<xf::kHiZControlBit3>, cs::FieldInputs<xf::kHiZControlBit3>>);
 ANY360_D3D_CASE(state_82259A28, "Field HiZControlBit2", __imp__sub_82259A28, State<xs::Field<xf::kHiZControlBit2>, cs::FieldInputs<xf::kHiZControlBit2>>);
 ANY360_D3D_CASE(state_82259A58, "Field HiZControlBit5", __imp__sub_82259A58, State<xs::Field<xf::kHiZControlBit5>, cs::FieldInputs<xf::kHiZControlBit5>>);
+ANY360_D3D_CASE(shader_link, "shader link", __imp__sub_8225D750, state::ShaderLinkWith<4, 8, 20, 9>);
